@@ -1,0 +1,470 @@
+/* Global Styles */
+:root {
+    --primary-gradient: linear-gradient(135deg, #fff6ad 0%, #ffaaf7 100%);
+    /* User specified colors */
+    /* Full page transition */
+    --bg-left-pastel: #fffcdb;
+    /* Fallback/Start of gradient visually */
+    --accent-coral: #ff7a73;
+    --text-black: #000000;
+    --text-dark-gray: #333333;
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 0;
+    /* Removed to make navbar flush with top */
+    position: relative;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-container {
+    background-color: var(--accent-coral);
+    /* Moved from header */
+    max-width: 1600px;
+    /* Constrain navbar width */
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    /* Center the links */
+    align-items: center;
+    padding: 0 20px;
+    /* Reduced padding */
+    position: relative;
+    height: 50px;
+    /* Reduced height */
+}
+
+.nav-links {
+    display: flex;
+    gap: 100px;
+    /* Extra wide spacing */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-family: 'Playfair Display', serif;
+    /* Updated Font */
+    font-weight: 700;
+    text-transform: capitalize;
+    /* Often more elegant than uppercase */
+    letter-spacing: 1px;
+    /* Wide but readable */
+    font-size: 18px;
+    /* Slightly larger for premium feel */
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+/* Mobile Menu Toggle (Hidden by default on Desktop) */
+.nav-toggle {
+    display: none;
+}
+
+.nav-icon {
+    display: block;
+    /* Visible on desktop too as per request */
+    cursor: pointer;
+    margin-left: 30px;
+    /* Near the Contact Us section */
+}
+
+.nav-icon img {
+    width: 32px;
+    /* Slightly larger for the thick style */
+    height: auto;
+    display: block;
+}
+
+/* Layout Utilities */
+.split-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    /* Increased from 90vh for taller image */
+    /* Adjust as needed */
+}
+
+.split-layout>div {
+    flex: 0 0 50%;
+    /* Exactly 50% width each */
+    width: 50%;
+}
+
+.padding-large {
+    padding: 0 5%;
+    /* Reduced from 10% to fit within 50% column */
+}
+
+.padding-medium {
+    padding: 40px;
+}
+
+/* Hero Section */
+.hero-section {
+    /* background: var(--primary-gradient); Removed to allow body background to show through */
+}
+
+/* Left Column Styling */
+.content-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.main-heading {
+    font-family: 'Montserrat', sans-serif;
+    /* Explicitly sans-serif */
+    font-size: 4rem;
+    font-weight: 700;
+    /* Reduced from 900 as per request */
+    text-transform: uppercase;
+    letter-spacing: 12px;
+    /* Wide spacing to match reference */
+    margin-bottom: 40px;
+    /* Increased spacing */
+    color: #000000;
+    /* Solid Black */
+    line-height: 0.95;
+    /* Slightly relaxed tight line height */
+    white-space: nowrap;
+    /* Keep on single line */
+}
+
+.body-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    /* Slightly larger for readability */
+    font-weight: 400;
+    /* Regular */
+    line-height: 1.6;
+    color: #000000;
+    /* Solid Black as requested */
+    margin-bottom: 60px;
+    /* Increased spacing */
+    max-width: 90%;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--accent-coral);
+    color: white;
+    text-decoration: none;
+    padding: 15px 40px;
+    font-weight: 500;
+    text-transform: capitalize;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #ff6057;
+}
+
+/* Right Column Styling */
+.image-column {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Second Section */
+.second-section {
+    width: 100%;
+    /* Ensure background spans full width */
+    display: flex;
+    justify-content: center;
+    /* Centers the container content */
+    align-items: center;
+    /* Vertically center content */
+    min-height: 100vh;
+    /* Full viewport height */
+    padding: 0;
+    /* Remove padding to let it fill space if needed, or keep minimal */
+    /* background: var(--primary-gradient); Removed to allow body background to show through */
+}
+
+.second-section .split-layout {
+    width: 100%;
+    /* Full width */
+    max-width: none;
+    /* Remove constraint */
+    margin: 0;
+    /* Centered */
+    align-items: center;
+    /* Vertical centering */
+    justify-content: space-evenly;
+    /* Even horizontal spaces */
+    gap: 0;
+    /* Spacing handled by space-evenly */
+    height: 100%;
+}
+
+.second-section .split-layout>div {
+    flex: 0 0 auto;
+    /* Do not grow or shrink, preserve width */
+}
+
+/* Specific Layout Widths for Even Spacing */
+.second-section .grid-column {
+    width: 600px;
+    max-width: 100%;
+}
+
+.second-section .content-center {
+    width: 580px;
+    /* More balanced width */
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Image Grid */
+.grid-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 200px);
+    /* Fixed height rows for consistency */
+    gap: 15px;
+    /* Spacing between images */
+    width: 100%;
+    max-width: 600px;
+}
+
+.grid-item {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-tall {
+    grid-column: 2;
+    /* Force to right column */
+    grid-row: 1 / span 2;
+    /* Span full height */
+}
+
+/* Content Card */
+.content-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coral-card {
+    background-color: #FF7575;
+    padding: 50px 60px;
+    /* Generous padding */
+    width: 100%;
+    max-width: 650px;
+    /* More compact horizontal rectangle */
+    min-height: 280px;
+    /* Maintains horizontal rectangle ratio */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* Left-aligned */
+    color: #000;
+}
+
+.small-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    /* Even spacing */
+    letter-spacing: 1px;
+    font-weight: 400;
+    /* Normal weight, not bold */
+}
+
+.card-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    /* Reduced from 900 */
+    text-transform: uppercase;
+    line-height: 1;
+    /* Tighter line height */
+    margin-bottom: 30px;
+    /* Even spacing to link */
+    margin-top: 0;
+    letter-spacing: 0;
+}
+
+.link-arrow {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-black);
+    font-weight: 400;
+    /* Normal weight, not bold */
+    font-size: 1.1rem;
+    gap: 10px;
+}
+
+.arrow-icon {
+    height: 16px;
+    width: auto;
+}
+
+/* Responsive Design */
+
+/* Tablet & Mobile */
+@media screen and (max-width: 1024px) {
+    .main-heading {
+        font-size: 3rem;
+    }
+
+    .card-heading {
+        font-size: 2.5rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    /* Header */
+    .nav-icon {
+        /* display: block; already set globally */
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-left: 0;
+    }
+
+    .nav-links {
+        display: none;
+        /* Hide links by default */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--accent-coral);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Checkbox Hack Logic */
+    #nav-toggle:checked~.nav-links {
+        display: flex;
+    }
+
+    /* Layout Stacking */
+    .split-layout {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+    }
+
+    .split-layout>div {
+        width: 100%;
+    }
+
+    /* Reorder Hero: Text then Image */
+    .image-column {
+        height: 300px;
+        /* Fixed height for mobile image */
+        order: 2;
+        /* Ensure image is below text if flex used - default is distinct blocks now */
+    }
+
+    .content-column {
+        padding: 60px 20px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .main-heading {
+        font-size: 2.5rem;
+    }
+
+    /* Second Section Stacking */
+    .second-section .split-layout {
+        flex-direction: column-reverse;
+        /* Grid below, Card above? Or standard stacking? 
+                                           Request said "Image grid becomes vertical"
+                                           Usually text first then images on mobile, or as per flow.
+                                           Reference says "Tablet: stacked sections... Mobile: Image grid becomes vertical"
+                                         */
+    }
+
+    .grid-column {
+        padding: 40px 20px;
+    }
+
+    .image-grid {
+        grid-template-columns: 1fr;
+        /* Single column */
+        grid-template-rows: auto;
+        gap: 20px;
+    }
+
+    .item-tall {
+        grid-row: auto;
+        /* Reset row span */
+    }
+
+    .image-grid .grid-item {
+        height: 250px;
+    }
+
+    .content-center {
+        padding: 60px 20px;
+    }
+
+    .coral-card {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .card-heading {
+        font-size: 2rem;
+    }
+}
