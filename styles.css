@@ -38,16 +38,14 @@ header {
 .nav-container {
     background-color: var(--accent-coral);
     /* Moved from header */
-    max-width: 1600px;
-    /* Constrain navbar width */
     width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: center;
     /* Center the links */
     align-items: center;
-    padding: 0 20px;
-    /* Reduced padding */
+    padding: 0 40px;
+    /* Padding for content, not container width */
     position: relative;
     height: 50px;
     /* Reduced height */
@@ -55,8 +53,10 @@ header {
 
 .nav-links {
     display: flex;
-    gap: 100px;
-    /* Extra wide spacing */
+    justify-content: space-around;
+    /* Even spacing, prevent overlap */
+    gap: clamp(1rem, 5vw, 6.25rem);
+    /* Responsive gap using relative units */
 }
 
 .nav-links a {
@@ -108,14 +108,16 @@ header {
 }
 
 .split-layout>div {
-    flex: 0 0 50%;
-    /* Exactly 50% width each */
+    flex: 1 1 50%;
+    /* Allow flexible shrinking */
     width: 50%;
+    min-width: 0;
+    /* Prevent overflow */
 }
 
 .padding-large {
-    padding: 0 5%;
-    /* Reduced from 10% to fit within 50% column */
+    padding: 0 clamp(20px, 5%, 60px);
+    /* Responsive padding */
 }
 
 .padding-medium {
@@ -137,13 +139,13 @@ header {
 
 .main-heading {
     font-family: 'Montserrat', sans-serif;
-    /* Explicitly sans-serif */
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    /* Responsive font size */
     font-weight: 700;
     /* Reduced from 900 as per request */
     text-transform: uppercase;
-    letter-spacing: 12px;
-    /* Wide spacing to match reference */
+    letter-spacing: clamp(6px, 1vw, 12px);
+    /* Responsive spacing */
     margin-bottom: 40px;
     /* Increased spacing */
     color: #000000;
@@ -152,6 +154,13 @@ header {
     /* Slightly relaxed tight line height */
     white-space: nowrap;
     /* Keep on single line */
+}
+
+@media (min-width: 769px) {
+    .main-heading {
+        white-space: nowrap;
+        /* Only on desktop */
+    }
 }
 
 .body-text {
@@ -215,17 +224,17 @@ header {
 
 .second-section .split-layout {
     width: 100%;
-    /* Full width */
-    max-width: none;
-    /* Remove constraint */
-    margin: 0;
-    /* Centered */
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    /* Strict horizontal row - no wrapping */
+    flex-direction: row;
     align-items: center;
-    /* Vertical centering */
-    justify-content: space-evenly;
-    /* Even horizontal spaces */
-    gap: 0;
-    /* Spacing handled by space-evenly */
+    justify-content: center;
+    /* Center the content */
+    gap: 40px;
+    /* Fixed gap between gallery and card */
     height: 100%;
 }
 
@@ -236,16 +245,15 @@ header {
 
 /* Specific Layout Widths for Even Spacing */
 .second-section .grid-column {
-    width: 600px;
-    max-width: 100%;
+    width: auto;
+    flex: 0 0 auto;
+    /* Don't grow or shrink */
 }
 
 .second-section .content-center {
-    width: 580px;
-    /* More balanced width */
-    max-width: 100%;
-    display: flex;
-    justify-content: center;
+    width: auto;
+    flex: 0 0 auto;
+    /* Don't grow or shrink */
 }
 
 /* Image Grid */
@@ -259,11 +267,10 @@ header {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(2, 200px);
-    /* Fixed height rows for consistency */
     gap: 15px;
-    /* Spacing between images */
     width: 100%;
-    max-width: 600px;
+    max-width: 500px;
+    /* Updated to match spec */
 }
 
 .grid-item {
@@ -274,6 +281,9 @@ header {
 
 .grid-item img {
     width: 100%;
+    /* Responsive width */
+    max-width: 500px;
+    /* Match spec */
     height: 100%;
     object-fit: cover;
 }
@@ -294,18 +304,18 @@ header {
 
 .coral-card {
     background-color: #FF7575;
+    /* Solid coral */
+    width: 600px;
+    /* Fixed width */
+    min-width: 600px;
+    /* Prevent shrinking */
+    aspect-ratio: 1.8 / 1;
+    /* Horizontal rectangle */
     padding: 50px 60px;
-    /* Generous padding */
-    width: 100%;
-    max-width: 650px;
-    /* More compact horizontal rectangle */
-    min-height: 280px;
-    /* Maintains horizontal rectangle ratio */
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: flex-start;
-    /* Left-aligned */
     color: #000;
 }
 
@@ -324,14 +334,13 @@ header {
     font-family: 'Montserrat', sans-serif;
     font-size: 3rem;
     font-weight: 700;
-    /* Reduced from 900 */
     text-transform: uppercase;
-    line-height: 1;
-    /* Tighter line height */
+    line-height: 1.1;
     margin-bottom: 30px;
-    /* Even spacing to link */
     margin-top: 0;
     letter-spacing: 0;
+    white-space: pre-line;
+    /* Preserve line breaks */
 }
 
 .link-arrow {
@@ -352,10 +361,113 @@ header {
 
 /* Responsive Design */
 
-/* Tablet & Mobile */
-@media screen and (max-width: 1024px) {
+/* Large Desktop / Small Laptop */
+@media screen and (max-width: 1200px) {
+    .nav-container {
+        max-width: 95vw;
+    }
+
+    .second-section .grid-column,
+    .second-section .content-center {
+        width: min(calc(50% - 20px), 100%);
+    }
+}
+
+/* Landscape Tablet */
+@media screen and (max-width: 900px) {
     .main-heading {
-        font-size: 3rem;
+        letter-spacing: clamp(4px, 0.8vw, 8px);
+    }
+
+    .second-section .split-layout {
+        gap: 20px;
+    }
+}
+
+/* Tablet & Medium Screens */
+@media screen and (max-width: 1024px) {
+    header {
+        width: 100%;
+        padding: 0;
+    }
+
+    .nav-container {
+        max-width: 100% !important;
+        width: 100%;
+        padding: 0 20px;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        gap: clamp(20px, 3vw, 40px);
+        /* Responsive spacing */
+    }
+
+    .nav-links a {
+        font-size: clamp(14px, 1.5vw, 16px);
+    }
+
+    /* Maintain two-column layout on tablet ONLY (not mobile) */
+    @media (min-width: 601px) {
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* Equal columns */
+            min-height: 100vh;
+            gap: 0;
+        }
+
+        .split-layout>div {
+            width: 100%;
+            flex: none;
+            /* Override flex */
+        }
+    }
+
+    .content-column {
+        padding: 60px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        max-width: 100%;
+    }
+
+    .padding-large {
+        padding: 0;
+    }
+
+    .main-heading {
+        font-size: clamp(2.5rem, 4vw, 3rem);
+        white-space: normal;
+        /* Allow wrapping on tablet */
+        word-wrap: break-word;
+        max-width: 100%;
+    }
+
+    .body-text {
+        font-size: clamp(0.9rem, 1.2vw, 1rem);
+        max-width: 100%;
+    }
+
+    .btn-primary {
+        align-self: flex-start;
+        /* Left-aligned with text */
+    }
+
+    /* Hero image - 50% max width, cover */
+    .image-column {
+        max-width: 50vw;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 
     .card-heading {
@@ -363,9 +475,54 @@ header {
     }
 }
 
+/* Tablet Portrait Mode (769px - 900px) */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    .split-layout {
+        min-height: 85vh;
+    }
+
+    .hero-image {
+        object-position: center;
+    }
+
+    .second-section .split-layout {
+        gap: 30px;
+    }
+}
+
+/* Small Mobile Devices */
+@media screen and (max-width: 480px) {
+    .main-heading {
+        font-size: clamp(1.8rem, 6vw, 2.5rem);
+        letter-spacing: clamp(2px, 0.5vw, 6px);
+    }
+
+    .body-text {
+        font-size: 1rem;
+    }
+
+    .coral-card {
+        padding: 30px 20px;
+    }
+
+    .card-heading {
+        font-size: 1.5rem;
+    }
+
+    .small-heading {
+        font-size: 0.75rem;
+    }
+}
+
 @media screen and (max-width: 768px) {
 
-    /* Header */
+    /* Header - Full width navbar */
+    .nav-container {
+        max-width: 100% !important;
+        width: 100%;
+        padding: 0;
+    }
+
     .nav-icon {
         /* display: block; already set globally */
         position: absolute;
@@ -395,76 +552,187 @@ header {
         display: flex;
     }
 
-    /* Layout Stacking */
+    /* Layout Stacking - FORCE VERTICAL */
     .split-layout {
-        flex-direction: column;
+        display: flex !important;
+        /* Override grid */
+        flex-direction: column !important;
         height: auto;
         min-height: auto;
     }
 
     .split-layout>div {
         width: 100%;
+        max-width: 100% !important;
     }
 
     /* Reorder Hero: Text then Image */
-    .image-column {
-        height: 300px;
-        /* Fixed height for mobile image */
-        order: 2;
-        /* Ensure image is below text if flex used - default is distinct blocks now */
-    }
-
     .content-column {
+        order: 1 !important;
+        /* Text first */
         padding: 60px 20px;
         align-items: center;
         text-align: center;
+    }
+
+    .image-column {
+        order: 2 !important;
+        /* Image after text */
+        height: 400px;
+        /* Increased for better mobile visibility */
+        max-width: 100% !important;
+        width: 100%;
     }
 
     .main-heading {
         font-size: 2.5rem;
     }
 
-    /* Second Section Stacking */
+    .btn-primary {
+        display: block;
+        margin: 0 auto;
+        /* Center the button */
+        text-align: center;
+    }
+
+    /* Second Section Stacking - Stack text above image */
     .second-section .split-layout {
-        flex-direction: column-reverse;
-        /* Grid below, Card above? Or standard stacking? 
-                                           Request said "Image grid becomes vertical"
-                                           Usually text first then images on mobile, or as per flow.
-                                           Reference says "Tablet: stacked sections... Mobile: Image grid becomes vertical"
-                                         */
-    }
-
-    .grid-column {
-        padding: 40px 20px;
-    }
-
-    .image-grid {
-        grid-template-columns: 1fr;
-        /* Single column */
-        grid-template-rows: auto;
+        flex-direction: column;
+        /* Stack vertically */
         gap: 20px;
     }
 
-    .item-tall {
-        grid-row: auto;
-        /* Reset row span */
+    .second-section .grid-column,
+    .second-section .content-center {
+        width: 100% !important;
+        /* Full width on mobile */
+        max-width: 100%;
     }
 
-    .image-grid .grid-item {
-        height: 250px;
+    .grid-column {
+        padding: 20px 10px;
+        /* Reduced padding for full width */
+        width: 100% !important;
+        /* Force full width */
+        max-width: 100%;
+    }
+
+    .image-grid {
+        grid-template-columns: 1fr 1fr;
+        /* Two equal columns */
+        grid-template-rows: auto auto;
+        /* Two rows */
+        gap: 12px;
+        /* Even gap between all images */
+        max-width: 100%;
+    }
+
+    .grid-item {
+        width: 100%;
+        height: 200px;
+        /* Fixed height for uniformity */
+    }
+
+    /* First image (neon sign) - top-left */
+    .grid-item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Second image (street scene) - bottom-left */
+    .grid-item:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* Third image (food spread) - tall, spans both rows on right */
+    .grid-item:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        /* Spans both rows */
+        height: auto;
+        /* Full height of both rows */
+    }
+
+    .grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Maintain aspect ratio */
     }
 
     .content-center {
-        padding: 60px 20px;
+        padding: 20px 10px;
+        /* Reduced padding */
+        width: 100% !important;
+        /* Force full width */
+        max-width: 100%;
     }
 
     .coral-card {
         width: 100%;
+        max-width: 100%;
+        /* Use full mobile width */
+        padding: 40px 20px;
+        /* Adjust padding for mobile */
         align-items: center;
         text-align: center;
     }
 
     .card-heading {
         font-size: 2rem;
+    }
+}
+
+/* Mobile Devices - Under 600px */
+@media screen and (max-width: 600px) {
+
+    /* Main container - vertical stack */
+    .second-section .split-layout {
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    /* Coral card - full width, centered */
+    .coral-card {
+        width: 100% !important;
+        max-width: 100%;
+        text-align: center;
+        align-items: center;
+        padding: 30px 20px;
+    }
+
+    /* Reduced heading size */
+    .card-heading {
+        font-size: 2rem !important;
+        text-align: center;
+    }
+
+    .small-heading {
+        text-align: center;
+    }
+
+    .link-arrow {
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    /* Hero image below text, full width */
+    .image-grid {
+        width: 100%;
+        max-width: 100%;
+        order: 2;
+        /* Appears after card */
+    }
+
+    .image-grid .grid-item {
+        height: 250px;
+    }
+
+    .image-grid .grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Maintain aspect ratio */
     }
 }
