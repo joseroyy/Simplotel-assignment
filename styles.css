@@ -158,8 +158,9 @@ header {
 
 @media (min-width: 769px) {
     .main-heading {
-        white-space: nowrap;
-        /* Only on desktop */
+        white-space: normal;
+        /* Allow wrapping to prevent overflow on zoom */
+        word-wrap: break-word;
     }
 }
 
@@ -239,8 +240,10 @@ header {
 }
 
 .second-section .split-layout>div {
-    flex: 0 0 auto;
-    /* Do not grow or shrink, preserve width */
+    flex: 0 1 auto;
+    /* Allow shrinking if needed (e.g. zoom) */
+    min-width: 0;
+    /* Prevent flex blowout */
 }
 
 /* Specific Layout Widths for Even Spacing */
@@ -306,9 +309,11 @@ header {
     background-color: #FF7575;
     /* Solid coral */
     width: 600px;
-    /* Fixed width */
-    min-width: 600px;
-    /* Prevent shrinking */
+    /* Ideal width */
+    max-width: 50vw;
+    /* Ensure it doesn't overflow half screen on tight fits */
+    min-width: 320px;
+    /* Allow shrinking down to safe mobile size */
     aspect-ratio: 1.8 / 1;
     /* Horizontal rectangle */
     padding: 50px 60px;
